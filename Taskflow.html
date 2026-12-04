@@ -1,0 +1,418 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow - Smart Task Manager</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eef2f8;r
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .dashboard {
+            width: 850px;
+            min-height: 530px;
+            background: white;
+            display: flex;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px #d5dce8;
+        }
+
+        .sidebar {
+            width: 220px;
+            background: #304b78;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 23px;
+            margin-bottom: 40px;
+        }
+
+        .sidebar p {
+            color: #cbd7ed;
+            margin-bottom: 20px;
+            padding: 12px;
+        }
+
+        .sidebar .active {
+            background: #4169a8;
+            border-radius: 7px;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            color: #304b78;
+            font-size: 25px;
+        }
+
+        .header span {
+            color: #8993a5;
+            font-size: 12px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .stat {
+            flex: 1;
+            background: #f1f5fb;
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .stat h3 {
+            color: #4169a8;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .stat p {
+            color: #7d8798;
+            font-size: 12px;
+        }
+
+        .progress-box {
+            background: #f1f5fb;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+        }
+
+        .progress-box p {
+            color: #53627b;
+            font-size: 13px;
+        }
+
+        .progress {
+            height: 7px;
+            background: #dce4f0;
+            border-radius: 10px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: #4169a8;
+            transition: width 0.3s;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 23px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #d5dce8;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #4169a8;
+        }
+
+        button {
+            background: #4169a8;
+            color: white;
+            border: none;
+            padding: 11px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #304f86;
+        }
+
+        .task-heading {
+            color: #304b78;
+            margin-bottom: 14px;
+            font-size: 17px;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 13px;
+            background: #f5f7fb;
+            margin-bottom: 9px;
+            border-radius: 7px;
+        }
+
+        .task-text {
+            cursor: pointer;
+            color: #39445b;
+            display: flex;
+            align-items: center;
+        }
+
+        .bullet {
+            width: 17px;
+            height: 17px;
+            border: 2px solid #4169a8;
+            border-radius: 50%;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+
+        .task-text.completed .bullet {
+            background: #4169a8;
+        }
+
+        .delete {
+            background: #fce8e8;
+            color: #d45c5c;
+            padding: 7px 11px;
+        }
+
+        .delete:hover {
+            background: #f4d4d4;
+        }
+
+        #empty {
+            text-align: center;
+            color: #929bad;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .stats {
+                gap: 7px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="sidebar">
+        <h2>✦ TaskFlow</h2>
+        <p class="active">▣ &nbsp; My Tasks</p>
+        <p>✓ &nbsp; Productivity</p>
+        <p>⚙ &nbsp; Task Manager</p>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h1>My Workspace</h1>
+                <span>Organize your day, one task at a time.</span>
+            </div>
+            <span>📅 Daily Planner</span>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3 id="total">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="done">0</h3>
+                <p>Completed</p>
+            </div>
+
+            <div class="stat">
+                <h3 id="pending">0</h3>
+                <p>Pending</p>
+            </div>
+
+        </div>
+
+        <div class="progress-box">
+            <p>Overall Progress</p>
+
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <div class="input-area">
+            <input type="text" id="taskInput"
+                placeholder="What needs to be done?">
+
+            <button onclick="addTask()">+ Add Task</button>
+        </div>
+
+        <h3 class="task-heading">Your Tasks</h3>
+
+        <ul id="taskList"></ul>
+
+        <p id="empty">No tasks yet. Add your first task!</p>
+
+    </div>
+
+</div>
+
+<script>
+
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+    function addTask() {
+
+        let input = document.getElementById("taskInput");
+        let value = input.value.trim();
+
+        if (value === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        tasks.push({
+            name: value,
+            completed: false
+        });
+
+        input.value = "";
+        saveTasks();
+    }
+
+    function displayTasks() {
+
+        let list = document.getElementById("taskList");
+        list.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+
+            let li = document.createElement("li");
+
+            let span = document.createElement("span");
+            span.className = "task-text";
+
+            if (task.completed) {
+                span.classList.add("completed");
+            }
+
+            let bullet = document.createElement("span");
+            bullet.className = "bullet";
+
+            span.appendChild(bullet);
+            span.appendChild(document.createTextNode(task.name));
+
+            span.onclick = function() {
+                tasks[index].completed = !tasks[index].completed;
+                saveTasks();
+            };
+
+            let del = document.createElement("button");
+            del.textContent = "Delete";
+            del.className = "delete";
+
+            del.onclick = function() {
+                tasks.splice(index, 1);
+                saveTasks();
+            };
+
+            li.appendChild(span);
+            li.appendChild(del);
+
+            list.appendChild(li);
+
+        });
+
+        let total = tasks.length;
+
+        let completed = tasks.filter(
+            task => task.completed
+        ).length;
+
+        let pending = total - completed;
+
+        document.getElementById("total").textContent = total;
+        document.getElementById("done").textContent = completed;
+        document.getElementById("pending").textContent = pending;
+
+        let progress = total === 0 ? 0 :
+            (completed / total) * 100;
+
+        document.getElementById("progressBar").style.width =
+            progress + "%";
+
+        document.getElementById("empty").style.display =
+            total === 0 ? "block" : "none";
+    }
+
+    function saveTasks() {
+
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+        displayTasks();
+
+    }
+
+    document.getElementById("taskInput")
+        .addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                addTask();
+            }
+
+        });
+
+    displayTasks();
+
+</script>
+
+</body>
+</html>
